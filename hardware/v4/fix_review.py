@@ -54,7 +54,7 @@ NEW_VIAS = [("GND", -23.15, -59.10), ("GND", 28.60, 27.65)]
 
 
 def zone(ref):
-    """Alps 'prohibited area of copper tracks': x within +-1.0 of the switch centre line, from the front legs' outer
+    """Alps 'prohibited area of copper tracks': x within +-1.0 of the switch center line, from the front legs' outer
     edge back to the terminal pads (footprint y -1.426 .. 0.075; the drawing's 1.2 mm read generously)."""
     x, y, rot = PLACE[ref]
     assert rot == 90   # footprint (lx, ly) -> board (x - ly, y + lx)

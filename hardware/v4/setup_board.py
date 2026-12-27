@@ -32,7 +32,7 @@ for (const h of __HOLES__) {
 }
 // antenna keepout: no copper on any layer
 const regs = await eda.pcb_PrimitiveRegion.getAll();
-// region names are not stored, so a keepout is recognised by its rule set (no wires + no pours)
+// region names are not stored, so a keepout is recognized by its rule set (no wires + no pours)
 const mine = regs.filter(r => { const t = r.getState_RuleType() || []; return r.getState_Layer() === 12 && t.includes(5) && t.includes(7); }).map(r => r.getState_PrimitiveId());
 if (mine.length) await eda.pcb_PrimitiveRegion.delete(mine);
 const kpoly = eda.pcb_MathPolygon.createPolygon(['R', __KX0__, __KY1__, __KW__, __KH__, 0, 0]);

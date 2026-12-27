@@ -81,7 +81,7 @@ def load(fn):
     return [(t, box) for t, box, _ in spans(page, frame)], segs
 
 
-# EasyEDA writes every text as its own object: BT, font, colour, Td (or Tm when turned), one Tj per font run, ET
+# EasyEDA writes every text as its own object: BT, font, color, Td (or Tm when turned), one Tj per font run, ET
 TEXT_OBJECT = re.compile(rb"BT\n.*?\nET\n", re.S)
 SHOW = re.compile(rb"(\((?:[^()\\]|\\.)*\)|<[0-9A-Fa-f]*>)\s*Tj")
 PLACE = re.compile(rb"(-?[\d.]+) (-?[\d.]+) T[dm]\n")

@@ -1,4 +1,4 @@
-"""DecayDeck v4 board placement: positions in mm (board origin = display centre, y up), plus offline
+"""DecayDeck v4 board placement: positions in mm (board origin = display center, y up), plus offline
 checks (part overlap, HV clearance, board edge) and a PNG render.
 
 usage: python place_pcb.py check     -> checks + layout.png
@@ -12,7 +12,7 @@ from design import PARTS
 
 FP = json.load(open("footprints.json", encoding="utf-8"))
 
-# Board: 66 x 111 mm, display (Adafruit 2090, 62.48 x 81.28) centred at the origin; the chin below it holds the ESP32.
+# Board: 66 x 111 mm, display (Adafruit 2090, 62.48 x 81.28) centered at the origin; the chin below it holds the ESP32.
 BOARD = (-33.0, -69.0, 33.0, 42.0)       # x0, y0, x1, y1
 CORNER_R = 3.0
 DISPLAY = (-31.24, -40.64, 31.24, 40.64)
@@ -70,7 +70,7 @@ PLACE = {
     "J9": (29.8, -21.0, 0), "J10": (29.8, -27.0, 0), "D9": (29.8, -24.0, 0), "Q7": (25.6, -27.0, 0),
     "R55": (25.6, -30.0, 0), "R56": (25.6, -32.0, 0),
 
-    # ---------------- sensors, centre-right ----------------
+    # ---------------- sensors, center-right ----------------
     "U7": (12.0, 14.0, 0), "C37": (14.8, 14.0, 90), "C38": (9.2, 14.6, 90),
     "U6": (12.0, 6.0, 0), "C35": (15.0, 6.0, 90), "R51": (8.4, 6.6, 90), "C36": (6.6, 6.6, 90), "R52": (12.0, 3.4, 0),
     "NTC1": (12.0, -6.0, 0),

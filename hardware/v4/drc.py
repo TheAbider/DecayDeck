@@ -1,4 +1,4 @@
-"""Run EasyEDA's DRC and summarise the errors (writes drc.json).
+"""Run EasyEDA's DRC and summarize the errors (writes drc.json).
 
 The check runs detached and is polled, because a full DRC can outlast the bridge's 30 s request limit.
 EasyEDA reports positions and distances in 10-mil units; they are printed here in mm.

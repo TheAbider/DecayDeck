@@ -51,7 +51,7 @@ def render(src):
     """One copper layer as a 0/255 image. Handles what EasyEDA Pro writes: C/R/O apertures, outline macros, tracks,
     flashes and G36 regions (pour holes are cut-ins, so there is no clear polarity); anything else stops the check."""
     img = np.zeros((H, W), np.uint8)
-    assert "%MOMM*%" in src and "%LPC" not in src, "expected millimetres and no clear polarity"
+    assert "%MOMM*%" in src and "%LPC" not in src, "expected millimeters and no clear polarity"
     div = 10 ** int(re.search(r"%FSLAX\d(\d)Y\d\d\*%", src).group(1))
     macros = {}
     for name, body in re.findall(r"%AM([^*]+)\*([^%]*)%", src):

@@ -1,4 +1,4 @@
-# DecayDeck v4 — Schematic Guide
+# DecayDeck v4: Schematic Guide
 
 The netlist source of truth is [`v4/design.py`](v4/design.py). The EasyEDA schematic is drawn from it
 (`v4/sch_pretty.py`) and checked against it pin for pin (`v4/sch_check.py`). The PCB is checked the same way

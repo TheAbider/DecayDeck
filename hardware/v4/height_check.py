@@ -175,7 +175,7 @@ def render(rows, above, cutouts):
     ax.set_ylim(-42, 42)
     ax.set_aspect("equal")
     ax.set_facecolor("#000")
-    ax.set_title(f"Parts under the 2090: colour = clearance to its underside (min {rows[0][0]:.1f} mm)", fontsize=9)
+    ax.set_title(f"Parts under the 2090: color = clearance to its underside (min {rows[0][0]:.1f} mm)", fontsize=9)
     fig.tight_layout()
     fig.savefig("height_check.png")
 

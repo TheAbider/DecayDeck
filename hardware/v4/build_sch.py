@@ -1,4 +1,4 @@
-"""Build the DecayDeck v4 schematic from design.py: place parts in labelled blocks, then draw a short
+"""Build the DecayDeck v4 schematic from design.py: place parts in labeled blocks, then draw a short
 net-named wire stub on every connected pin (same name = same net in EasyEDA Pro).
 
 usage: python build_sch.py layout   -> writes layout.json (positions) and prints block sizes
