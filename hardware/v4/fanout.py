@@ -21,14 +21,14 @@ TRACK_W = 0.3
 CLEAR = 0.2                # copper to other-net copper
 HV_CLEAR = 2.5
 NO_VIA_PADS = set()
-THERMAL = {  # ref, pad -> via offsets (mm) from the pad centre (applied to every copy of a split pad)
+THERMAL = {  # ref, pad -> via offsets (mm) from the pad center (applied to every copy of a split pad)
     ("U2", "17"): [(-0.45, -0.45), (0.45, -0.45), (-0.45, 0.45), (0.45, 0.45)],   # BQ24075 thermal pad
     ("U1", "41"): [(0.0, 0.0)],                                                  # WROOM EPAD, 9 sub-pads
     ("U4", "9"): [(0.0, 0.0)],                                                   # MAX17048 EP
     ("U8", "7"): [(0.0, 0.0)],                                                   # OPT3001 EP
 }
 FAR = {("Q3", "2"), ("C24", "2"), ("C26", "2"), ("C27", "2"), ("D7", "2"), ("R60", "2")}   # GND pads beside HV copper
-BRIDGES = {("U3", "2"): ("U3", "3")}   # boxed-in plane pad -> same-net neighbour pad that has a via (TPS63802 MODE->AGND)
+BRIDGES = {("U3", "2"): ("U3", "3")}   # boxed-in plane pad -> same-net neighbor pad that has a via (TPS63802 MODE->AGND)
 REUSE_R = 1.8                          # join an already planned same-net via this close instead of adding one
 SKIP_REFS = set()
 

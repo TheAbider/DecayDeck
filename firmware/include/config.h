@@ -1,7 +1,7 @@
 #pragma once
 
 // =============================================================
-// DecayDeck — Configuration
+// DecayDeck: configuration
 // =============================================================
 
 #define FIRMWARE_VERSION "0.2.0"

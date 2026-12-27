@@ -1,5 +1,5 @@
 """Tube pulse bench: design.py's tube block (anode resistors, cathode loads, BC847C buffers, 74LVC2G17) in ngspice,
-fed by an ideal 400 V and fired by the behavioural GM tube model.
+fed by an ideal 400 V and fired by the behavioral GM tube model.
 
 Tube data (passports, via the gstube / pocketmagic scans):
   STS-5   start 280-330 V, working 360-440 V, anode resistor 5-10 Mohm, plateau >= 80 V

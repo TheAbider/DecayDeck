@@ -1,8 +1,8 @@
 #pragma once
 
 // =============================================================
-// DecayDeck — Pin Definitions
-// ESP32-S3-WROOM-1-N4 — Zero pin conflicts
+// DecayDeck: pin definitions
+// ESP32-S3-WROOM-1-N4, zero pin conflicts
 // =============================================================
 
 // SPI Display (ILI9341 via Adafruit 2090)
@@ -53,11 +53,11 @@
 // SD Card Detect (active low with 10k pullup)
 #define SD_DETECT   38  // SD card inserted
 
-// USB (native, hardware-fixed — do not reassign)
+// USB (native, fixed in hardware: do not reassign)
 // GPIO19 = USB_D-
 // GPIO20 = USB_D+
 
-// Environmental Sensor (BME280, I2C — uses same SDA/SCL as above)
+// Environmental Sensor (BME280, I2C, uses same SDA/SCL as above)
 // I2C address: 0x76 (SDO pin tied to GND)
 
 // Boot/Reset (active during boot only)
@@ -67,7 +67,7 @@
 // =============================================================
 // FREE GPIOs for future expansion (ESP32-S3-WROOM-1-N4 only):
 // GPIO35, GPIO39, GPIO40, GPIO41, GPIO42, GPIO45, GPIO46
-// GPIO43 (TX0), GPIO44 (RX0) — UART0 if needed
+// GPIO43 (TX0), GPIO44 (RX0): UART0 if needed
 // Note: GPIO26-32 are internal SPI flash, NOT available on the module.
 // Note: GPIO33, GPIO34, GPIO36, GPIO37 are in use on this board.
 // =============================================================

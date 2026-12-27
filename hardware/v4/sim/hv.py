@@ -2,7 +2,7 @@
 
 The ESP32 is replaced by what it does to these nets: HV_PWM is a pulse train (GPIO, ~40 ohm), HV_REF_PWM is a PWM
 whose average sets the target (R28/R29/C23 filter it with a 43 ms time constant, so its average stands in for it),
-HV_FB_ADC is an ADC input. The tubes are the behavioural GM model, idle unless a test fires counts.
+HV_FB_ADC is an ADC input. The tubes are the behavioral GM model, idle unless a test fires counts.
 
 usage: python hv.py [startup|sweep [drive index]|faults|all]     (default all; results go to sim/results/)
 """

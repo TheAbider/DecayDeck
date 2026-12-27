@@ -1,5 +1,5 @@
 // =============================================================
-// DecayDeck — Main Firmware
+// DecayDeck: main firmware
 // ESP32-S3 + Dual GM tubes + ILI9341 TFT + WiFi
 // =============================================================
 
@@ -92,7 +92,7 @@ uint32_t lastSDMaint = 0;
 uint16_t logRetainDays = LOG_RETAIN_DAYS;
 
 // =============================================================
-// ISR — Geiger tube pulse handlers
+// ISR: Geiger tube pulse handlers
 // =============================================================
 
 void IRAM_ATTR onPulse1() {
@@ -442,7 +442,7 @@ void getDateStr(char* buf, size_t len) {
         strftime(buf, len, "%Y-%m-%d", &t);
         timeValid = true;
     } else {
-        // No RTC sync yet — use boot-relative day counter
+        // No RTC sync yet, so use boot-relative day counter
         snprintf(buf, len, "session-%05lu", uptime / 86400);
         timeValid = false;
     }
@@ -569,7 +569,7 @@ void sdMaintenance() {
     cleanupByAge();
     cleanupBySpace();
     if (sdFreeMB() < SD_WARN_MB) {
-        Serial.printf("SD: LOW SPACE — %lluMB free\n", sdFreeMB());
+        Serial.printf("SD: LOW SPACE, %lluMB free\n", sdFreeMB());
     }
 }
 
@@ -626,7 +626,7 @@ void handleRoot() {
         "HV: <span id='hv'>-</span>V | Battery: <span id='bat'>-</span><br>"
         "Uptime: <span id='up'>-</span></div>"
         "<div class='card' id='env'></div>"
-        "<div class='card'><a href='/data'>Data Manager</a> — download, export, cleanup logs</div>"
+        "<div class='card'><a href='/data'>Data Manager</a>: download, export, clean up logs</div>"
         "</body></html>";
     server.send(200, "text/html", html);
 }

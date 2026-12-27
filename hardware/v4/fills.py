@@ -56,7 +56,7 @@ def ring_points(ring, arc_step_deg=15.0):
                 mx, my = (sx + ex) / 2, (sy + ey) / 2
                 h = math.sqrt(max(r * r - (c / 2) ** 2, 0.0))
                 ux, uy = (ex - sx) / c, (ey - sy) / c
-                sgn = 1 if (th > 0) == (abs(th) < math.pi) else -1   # centre side for the given sweep direction
+                sgn = 1 if (th > 0) == (abs(th) < math.pi) else -1   # center side for the given sweep direction
                 cx, cy = mx - uy * h * sgn, my + ux * h * sgn
                 a0 = math.atan2(sy - cy, sx - cx)
                 for k in range(1, n):

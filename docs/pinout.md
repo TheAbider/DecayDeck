@@ -1,4 +1,4 @@
-# DecayDeck v4 — Pinout Reference
+# DecayDeck v4: Pinout Reference
 
 Generated from `hardware/v4/design.py`, the netlist source of truth. The PCB matches it pin for pin
 (`verify_pcb.py`), and so does the schematic (`sch_check.py`).
