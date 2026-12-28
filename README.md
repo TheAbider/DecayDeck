@@ -44,31 +44,9 @@ The whole board is a set of Python scripts. They draw the schematic, place the p
 
 ## How It Works
 
-```mermaid
----
-config:
-  look: classic
-  theme: base
-  htmlLabels: false
-  flowchart: {wrappingWidth: 900, padding: 16, diagramPadding: 10, nodeSpacing: 30, rankSpacing: 42}
-  themeVariables: {primaryColor: "#1b2733", primaryTextColor: "#e6edf3", primaryBorderColor: "#3fb68b", lineColor: "#7d8794", clusterBkg: "#8b949e1f", clusterBorder: "#8b949e80", titleColor: "#737d88", edgeLabelBackground: "#303a46"}
-  themeCSS: ".node rect, .cluster rect {rx: 8px; ry: 8px} .edgeLabel rect, .edgeLabel .background {opacity: 1; fill: #303a46; rx: 5px} .edgeLabel text, .edgeLabel tspan {fill: #e6edf3; font-size: 14px} .cluster-label text, .cluster-label tspan {font-weight: 600}"
----
-flowchart TB
-    USB["USB-C"] --> CHARGE["Charger<br/>runs and charges at once"]
-    CELL["LiPo battery"] <--> CHARGE
-    CHARGE --> RAIL["3.3 V supply"]
-    RAIL --> HV["400 V supply<br/>regulated in hardware"]
-    RAIL --> SENSORS["Sensors and clock<br/>air, light, motion, time"]
-    HV --> BETA["STS-5 tube<br/>beta and gamma"]
-    HV --> GAMMA["SI-3BG tube<br/>strong gamma"]
-    BETA --> MCU["ESP32-S3<br/>counts every pulse in hardware"]
-    GAMMA --> MCU
-    SENSORS --> MCU
-    MCU --> SCREEN["Touchscreen"]
-    MCU --> FEEL["Buzzer, light, vibration"]
-    MCU --> OUT["microSD and WiFi"]
-```
+<p align="center">
+  <img src="docs/images/how-it-works.png" alt="USB-C and a LiPo battery feed the 3.3 V supply. It powers the 400 V supply for both tubes, and the sensors. The ESP32-S3 counts every pulse and drives the touchscreen, the buzzer, and the microSD card." width="100%">
+</p>
 
 A Geiger tube needs about 400 volts to work. DecayDeck makes that from the battery, and the part that holds it at 400 is a comparator, not the software, so a crash can't make the voltage run away. Each particle a tube catches becomes one clean pulse, and the ESP32's pulse counters add them up without the software having to keep pace.
 
