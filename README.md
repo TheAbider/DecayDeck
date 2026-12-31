@@ -51,7 +51,7 @@ The v4 firmware will show the dose rate and total dose, keep a history, sound al
 > [!CAUTION]
 > The tube supply runs at about 400 V DC. The current is tiny, but it can still give you a sharp shock and damage things.
 
-- Don't touch the high-voltage area (the upper left of the board, under the display) or the tube pads while it's on.
+- Don't touch the high-voltage area (it says HV 400V there, under the display) or the tube pads while it's on.
 - After power-off it takes about 2 seconds to drain.
 
 This is a hobby project. Don't rely on it for your safety or anyone else's.

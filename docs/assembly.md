@@ -39,7 +39,7 @@ headers J3/J4.
    - No bridges on the fine-pitch parts (U2, U3, U4, U5, U7, U8).
    - The diodes and LEDs match the silkscreen marks.
 2. **Clean the HV area** if flux is visible. The 100 MΩ feedback resistors are sensitive to surface leakage. Use
-   isopropyl alcohol on the upper-left area under the display. Keep it away from the three side buttons and the
+   isopropyl alcohol there (it says HV 400V, under the display). Keep it away from the three side buttons and the
    buzzer: Alps says no solvent on the buttons.
 3. **Display headers.** Put the 2090's male headers in from the microSD side (the back of the display) and solder
    them on the glass side. The long pins then point away from the glass and into J3/J4.
