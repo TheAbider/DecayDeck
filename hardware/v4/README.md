@@ -34,7 +34,7 @@ The display covers the upper 81 mm. The chin below it holds the ESP32, USB-C, ba
 sensor and BME280. Buttons are on the right edge. The tube wires land on 3.2 mm through-hole pads at the left edge,
 next to the case's tube bay.
 
-![placement](layout.png)
+<img width="480" alt="The v4 board from above with the place of all its parts: high voltage at the top left beside the tubes, the display over the upper part between the two sockets J3 and J4, the side buttons on the right edge, and below the display the buzzer, battery connector, USB-C and the ESP32 with its antenna at the edge" src="layout.png">
 
 ## Architecture
 
@@ -46,7 +46,7 @@ next to the case's tube bay.
 | Battery | JST-PH S2B-PH-SM4-TB, AO3401A | Pad 1 = +, pad 2 = GND (silkscreen + and − beside them). Seen from the connector's open side, + is on the right, as on Adafruit's Feathers, so Adafruit and SparkFun LiPo plugs fit as they come. This was checked by pad geometry against two Adafruit board files (Feather ESP32-S3 and Feather nRF52840 Sense). An earlier check compared pad numbers only and had it reversed: Adafruit's footprint numbers its pads the other way round. The P-FET blocks a reversed cell when USB is not connected. MAX17048 fuel gauge. |
 | 3V3 | TPS63802 buck-boost, XFL4015-471 | 511k / 88.7k: 3.38 V, keeping the WS2812 above its 3.3 V minimum. PG drives ESP_EN. Layout follows TI fig. 12-1. |
 | Soft power | Q2 + 2×BAT54C | Button or USB PGOOD turns on the buck-boost EN. Firmware holds it with PWR_HOLD. Hold the button about 1 s to turn on. |
-| HV | FMMT458, 1 mH, 3× US1M, 1 kV/2 kV caps | Boost plus doubler, so the switch sees about 200 V. TLV7011 compares HV_FB (301:1) with a PWM-RC reference (R28 100k / R29 75k: ceiling about 435 V); SN74LVC1G08 gates the PWM. Regulation is in hardware and does not stop if the firmware hangs. SMAJ440A clamp. 3×47 MΩ bleeder (about 2 s decay). |
+| HV | FMMT458, 1 mH, 3× US1M, 1 kV/2 kV caps | Boost plus doubler, so the switch sees about 200 V. TLV7011 compares HV_FB (301:1) with a PWM-RC reference (R28 100k / R29 75k: ceiling 436 V); SN74LVC1G08 gates the PWM. Regulation is in hardware and does not stop if the firmware hangs. SMAJ440A clamp. 3×47 MΩ bleeder (about 2 s decay). |
 | Tubes | STS-5 9.4 MΩ, SI-3BG 4.4 MΩ anode | Cathode-sensed: 220k load, BC847C, 74LVC2G17 Schmitt buffer, then PCNT. The tubes mount in the case's left bay. Anodes on J5 (STS-5) / J7 (SI-3BG), cathodes on J6 / J8. |
 | Display | Adafruit 2090 on J4 (signals) + J3 (support), 1×20 female, 8.5 mm | Both headers sit in line with the 2090's mounting holes (y = ±38.1 mm). J4: Vin = 3V3; IM1-3 tied to the module's 3Vo and IM0 left on its pulldown, giving IM = 1110 (4-wire SPI), so no solder jumpers. J3 carries GND / Vin / GND (JP1 pins 1, 2, 12); JP1's other pins duplicate the parallel bus and are left open. Nylon M2.5 × 11 mm standoffs at the 4 holes (76.2 × 57.15 mm). |
 | Sensors | BME280, RV-3032-C7, LIS2DH12, OPT3001 | I²C addresses 0x76, 0x51, 0x19, 0x44 (plus MAX17048 0x36 and touch 0x38). The OPT3001 and BME280 sit in the chin's left side, outside the display, for a case window and vent. |
@@ -67,7 +67,7 @@ the 2090 mirrored in x.
   - Our tallest part (L2, 4.7 mm) stacked under a 3 mm allowance for the flex showing through the 2090's board
     cutout would still leave 3.0 mm.
 
-![overlay](overlay_2090.png)
+<img width="480" alt="Adafruit's 2090 display drawn over the v4 board, true to scale: its two rows of 20 pins and its four mounting holes sit exactly on our sockets J3 and J4 and our holes, and the ESP32 is clear of the display" src="overlay_2090.png">
 
 ## HV design rules
 
@@ -221,8 +221,9 @@ Generated from the module symbol's pin names and `design.py` (module pin in brac
   - Parts: JLC's own record for each of the 65 LCSC numbers names the BOM's manufacturer part and package
     (`stock_check.py` now checks the part number too). U1 really is the N16R2, whose quad PSRAM leaves IO35-37 free
     for CHG_SNS and I²C (the R8 modules take them).
-  - Ratings: L2 saturates at 400 mA against an HV pulse peak near 135 mA. Every HV resistor is a 200 V part carrying
-    at most about 180 V, even at the clamp. C24/C25 are 1 kV and C26/C27 2 kV.
+  - Ratings: L2 saturates at 400 mA against an HV pulse peak of 122 mA in the simulation (135 mA by hand, without
+    losses). Every HV resistor is a 200 V part carrying at most about 180 V, even at the clamp. C24/C25 are 1 kV and
+    C26/C27 2 kV.
   - TPS63802, against TI's datasheet: R20 is under TI's 100 kΩ limit for the low-side resistor, L1 is the inductor TI
     uses, and PG is open-drain pulled up to 3V3.
   - BQ24075: every programming resistor is in range, and EN1/EN2 are both driven (TI: never leave them open). The

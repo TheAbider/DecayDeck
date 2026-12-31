@@ -4,7 +4,10 @@ Handheld Geiger counter with two tubes, an ESP32-S3, and a 2.8" touchscreen. The
 
 **Not done yet.** The v4 board is designed and checked, but it hasn't been built. The firmware in this repo is for v3 and doesn't match v4's pins, so don't flash it onto a v4 board. The case comes after the firmware.
 
-![The v4 board, drawn from its factory files](docs/images/board.png)
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/board-phone.png">
+  <img alt="The v4 board from above, drawn from its factory files: the socket for the touchscreen, three side buttons, the pads for the vibration motor and the two Geiger tubes, the 3.3 V and 400 V supplies, the ESP32-S3, USB-C, the battery, the buzzer, and the air and light sensors" src="docs/images/board.png">
+</picture>
 
 ## Hardware
 

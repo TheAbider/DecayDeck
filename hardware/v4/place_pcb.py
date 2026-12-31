@@ -213,37 +213,48 @@ def render(path="layout.png"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
     from matplotlib.patches import Circle, FancyBboxPatch, Rectangle
-    fig, ax = plt.subplots(figsize=(9, 14), dpi=110)
+    plt.rcParams.update({"font.family": ["Segoe UI", "DejaVu Sans"], "text.color": "#e6edf3"})
+    fig = plt.figure(figsize=(4.8, 9.1), dpi=300, facecolor="#141a27")
+    ax = fig.add_axes([0.085, 0.215, 0.88, 0.71], facecolor="none")
     ax.add_patch(FancyBboxPatch((BOARD[0] + CORNER_R, BOARD[1] + CORNER_R), BOARD[2] - BOARD[0] - 2 * CORNER_R,
                                 BOARD[3] - BOARD[1] - 2 * CORNER_R, boxstyle=f"round,pad={CORNER_R}",
-                                fc="#0b3d1c", ec="k", lw=1.5))
-    ax.add_patch(Rectangle(DISPLAY[:2], DISPLAY[2] - DISPLAY[0], DISPLAY[3] - DISPLAY[1], fill=False, ec="#88aaff", ls="--"))
+                                fc="#174a8c", ec="none"))
+    ax.add_patch(Rectangle(DISPLAY[:2], DISPLAY[2] - DISPLAY[0], DISPLAY[3] - DISPLAY[1], fill=False, ec="#a9c8ff", ls="--", lw=0.9))
     ax.add_patch(Rectangle(ANTENNA_KEEPOUT[:2], ANTENNA_KEEPOUT[2] - ANTENNA_KEEPOUT[0],
-                           ANTENNA_KEEPOUT[3] - ANTENNA_KEEPOUT[1], fc="#553300", ec="orange", alpha=0.6))
+                           ANTENNA_KEEPOUT[3] - ANTENNA_KEEPOUT[1], fc="#141a27", ec="#ff9040", lw=0.9, alpha=0.75))
     for h, (hx, hy) in HOLES.items():
-        ax.add_patch(Circle((hx, hy), 1.35, fc="white", ec="k"))
-        ax.add_patch(Circle((hx, hy), HOLE_KEEPOUT_R, fill=False, ec="w", ls=":"))
+        ax.add_patch(Circle((hx, hy), 1.35, fc="white", ec="none"))
+        ax.add_patch(Circle((hx, hy), HOLE_KEEPOUT_R, fill=False, ec="w", ls=":", lw=0.7))
     for r in PLACE:
         if r not in FP:
             continue
         bx = part_box(r, margin=0)
         hv = any((p["net"] or "") in HV_NETS for p in FP[r]["pads"])
-        ax.add_patch(Rectangle(bx[:2], bx[2] - bx[0], bx[3] - bx[1], fill=False, ec="#ff5555" if hv else "#dddddd", lw=0.6))
+        ax.add_patch(Rectangle(bx[:2], bx[2] - bx[0], bx[3] - bx[1], fill=False, ec="#ff6b6b" if hv else "#c9d4e3", lw=0.4))
         for p in abs_pads(r):
-            col = "#ff3030" if (p["net"] or "") in HV_NETS else ("#999999" if p["net"] == "GND" else "#e0b030")
+            col = "#ff6b6b" if (p["net"] or "") in HV_NETS else ("#93a0b0" if p["net"] == "GND" else "#d3a53d")
             ax.add_patch(Rectangle((p["ax"] - p["aw"] / 2, p["ay"] - p["ah"] / 2), p["aw"], p["ah"], fc=col, ec="none"))
-        ax.text((bx[0] + bx[2]) / 2, bx[3] + 0.2, r, color="w", fontsize=5, ha="center", va="bottom")
-    ax.set_xlim(BOARD[0] - 2, BOARD[2] + 2)
-    ax.set_ylim(BOARD[1] - 2, BOARD[3] + 2)
+        ax.text((bx[0] + bx[2]) / 2, bx[3] + 0.12, r, color="w", fontsize=2.9, ha="center", va="bottom")
+    ax.set_xlim(BOARD[0] - 0.5, BOARD[2] + 1.2)
+    ax.set_ylim(BOARD[1] - 0.8, BOARD[3] + 0.5)
     ax.set_aspect("equal")
-    ax.set_facecolor("#202020")
-    ax.grid(True, color="#444", lw=0.3)
-    ax.set_xticks(range(-34, 35, 2))
-    ax.set_yticks(range(-70, 45, 2))
-    ax.tick_params(labelsize=5)
-    fig.tight_layout()
-    fig.savefig(path)
+    ax.set_xticks(range(-30, 31, 10))
+    ax.set_yticks(range(-60, 41, 20))
+    ax.tick_params(length=0, labelsize=9, colors="#93a0b0")
+    for s in ax.spines.values():
+        s.set_visible(False)
+    fig.text(0.045, 0.974, "Where every part sits on the v4 board", fontsize=13, fontweight="bold", va="center")
+    fig.text(0.045, 0.948, "Seen from above, true to scale, in millimeters", fontsize=10, color="#93a0b0", va="center")
+    pad = dict(marker="s", ls="none", ms=6)
+    fig.legend([Line2D([], [], color="#ff6b6b", **pad), Line2D([], [], color="#93a0b0", **pad), Line2D([], [], color="#d3a53d", **pad),
+                Line2D([], [], color="#a9c8ff", lw=1, ls="--"), Line2D([], [], color="#ff9040", lw=1), Line2D([], [], color="white", marker="o", ls="none", ms=6)],
+               ["pads with high voltage", "ground pads", "all other pads", "the display above the board", "no copper here, for the antenna",
+                "mounting holes, kept clear of parts"],
+               loc="lower left", bbox_to_anchor=(0.02, 0.008), frameon=False, fontsize=10, labelcolor="#e6edf3", handlelength=1.4, labelspacing=0.45)
+    fig.savefig(path, facecolor=fig.get_facecolor())
+    plt.close(fig)
 
 
 def push():
